@@ -1,7 +1,8 @@
 const db = window.MAHJONG_CHANNEL_DB;
+const params = new URLSearchParams(window.location.search);
 const state = {
-  query: "",
-  category: "",
+  query: params.get("q")?.trim().toLowerCase() || "",
+  category: params.get("category") || "",
   frequency: "",
   level: "",
   sort: "recent30",
@@ -70,11 +71,14 @@ function setup() {
   els.statWeekly.textContent = formatNumber(db.stats.weeklyOrMore);
   els.statHigh.textContent = formatNumber(db.stats.highFrequency);
   els.statVideos.textContent = formatNumber(db.stats.recentVideoCount);
+  els.searchInput.value = state.query;
 
   fillSelect(els.categorySelect, "すべて", db.filters.categories);
   fillSelect(els.frequencySelect, "すべて", db.filters.frequencies);
+  els.categorySelect.value = state.category;
   bindEvents();
   render();
+  openInitialChannel();
 }
 
 function fillSelect(select, firstLabel, values) {
@@ -206,6 +210,13 @@ function render() {
   els.tableView.classList.toggle("hidden", state.view !== "table");
 }
 
+function openInitialChannel() {
+  const slug = params.get("channel");
+  if (!slug) return;
+  const channel = db.channels.find((item) => item.slug === slug);
+  if (channel) openDetail(channel.id);
+}
+
 function renderBreakdown(container, channels, key) {
   const counts = new Map();
   channels.forEach((channel) => counts.set(channel[key], (counts.get(channel[key]) || 0) + 1));
@@ -258,6 +269,7 @@ function cardTemplate(channel) {
         <div class="tag-row">${tags}</div>
         <div class="card-actions">
           <button class="ghost-button" type="button" data-detail="${escapeHtml(channel.id)}">詳細</button>
+          <a class="ghost-button" href="./${escapeHtml(channel.pagePath)}">ページ</a>
           <a class="primary-button" href="${escapeHtml(channel.url)}" target="_blank" rel="noopener">YouTube</a>
         </div>
       </div>
@@ -373,6 +385,7 @@ function detailTemplate(channel) {
       <div class="video-list">${videos}</div>
     </div>
     <div class="detail-section">
+      <a class="ghost-button" href="./${escapeHtml(channel.pagePath)}">個別ページ</a>
       <a class="primary-button" href="${escapeHtml(channel.url)}" target="_blank" rel="noopener">YouTubeを開く</a>
     </div>
   `;
