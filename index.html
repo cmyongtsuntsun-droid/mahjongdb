@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>麻雀YouTubeチャンネルDB</title>
+  <meta name="description" content="更新頻度の高い麻雀YouTubeチャンネルを検索・比較できるデータベース。">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <p class="kicker">Mahjong YouTube Channel Database</p>
+        <h1>麻雀YouTubeチャンネルDB</h1>
+      </div>
+      <div class="stat-strip" aria-label="DB統計">
+        <div><strong id="statChannels">0</strong><span>チャンネル</span></div>
+        <div><strong id="statWeekly">0</strong><span>週1回以上</span></div>
+        <div><strong id="statHigh">0</strong><span>週3回以上</span></div>
+        <div><strong id="statVideos">0</strong><span>直近動画</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="controls" aria-label="検索条件">
+      <div class="search-row">
+        <label class="search-box">
+          <span class="icon" aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" autocomplete="off" placeholder="チャンネル名、タグ、ジャンル">
+        </label>
+        <div class="view-toggle" role="group" aria-label="表示形式">
+          <button class="toggle active" id="cardViewButton" type="button" data-view="cards">カード</button>
+          <button class="toggle" id="tableViewButton" type="button" data-view="table">表</button>
+        </div>
+      </div>
+      <div class="filter-row">
+        <label>
+          <span>分類</span>
+          <select id="categorySelect"></select>
+        </label>
+        <label>
+          <span>更新頻度</span>
+          <select id="frequencySelect"></select>
+        </label>
+        <label>
+          <span>対象</span>
+          <select id="levelSelect">
+            <option value="">すべて</option>
+            <option value="beginner">初心者向け</option>
+            <option value="viewer">観戦者向け</option>
+            <option value="advanced">中級者・上級者</option>
+          </select>
+        </label>
+        <label>
+          <span>並び替え</span>
+          <select id="sortSelect">
+            <option value="recent30">直近30日投稿</option>
+            <option value="latest">最新投稿日</option>
+            <option value="views">平均再生数</option>
+            <option value="name">チャンネル名</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <aside class="side-panel" aria-label="分類サマリー">
+        <div class="panel-section">
+          <h2>分類</h2>
+          <div id="categoryBreakdown" class="breakdown"></div>
+        </div>
+        <div class="panel-section">
+          <h2>更新頻度</h2>
+          <div id="frequencyBreakdown" class="breakdown"></div>
+        </div>
+      </aside>
+
+      <section class="results-area" aria-live="polite">
+        <div class="results-head">
+          <p><strong id="resultCount">0</strong>件</p>
+          <button id="resetButton" type="button">リセット</button>
+        </div>
+        <div id="cardsView" class="cards-view"></div>
+        <div id="tableView" class="table-view hidden"></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="detailOverlay" class="detail-overlay hidden" aria-hidden="true"></div>
+  <aside id="detailPanel" class="detail-panel hidden" aria-label="チャンネル詳細">
+    <button id="closeDetailButton" class="close-button" type="button" aria-label="閉じる">×</button>
+    <div id="detailContent"></div>
+  </aside>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
