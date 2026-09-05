@@ -64,6 +64,13 @@ if errorlevel 1 (
 ) else echo No new changes to commit.
 
 echo [3/4] Pushing source branch...
+git -C "%ROOT_DIR%" fetch origin
+if errorlevel 1 goto :error_fetch
+git -C "%ROOT_DIR%" show-ref --verify --quiet refs/remotes/origin/main
+if not errorlevel 1 (
+  git -C "%ROOT_DIR%" merge origin/main --allow-unrelated-histories --no-edit
+  if errorlevel 1 goto :error_merge
+)
 git -C "%ROOT_DIR%" push -u origin HEAD
 if errorlevel 1 goto :error_push
 
@@ -112,6 +119,12 @@ echo [ERROR] Git commit failed.
 goto :finish_error
 :error_push
 echo [ERROR] Source branch push failed. Check repository URL and authentication.
+goto :finish_error
+:error_fetch
+echo [ERROR] Could not fetch the remote main branch.
+goto :finish_error
+:error_merge
+echo [ERROR] Could not merge remote main. Resolve conflicts manually, then rerun the batch.
 goto :finish_error
 :error_pages
 echo [ERROR] GitHub Pages branch push failed.
