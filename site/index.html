@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>麻雀YouTubeチャンネルDB</title>
+  <meta name="description" content="更新頻度の高い麻雀YouTubeチャンネルを検索・比較できるデータベース。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://mahjongdb.adult-bank.jp/">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="麻雀YouTubeチャンネルDB">
+  <meta property="og:title" content="麻雀YouTubeチャンネルDB">
+  <meta property="og:description" content="更新頻度の高い麻雀YouTubeチャンネルを検索・比較できるデータベース。">
+  <meta property="og:url" content="https://mahjongdb.adult-bank.jp/">
+  <meta property="og:image" content="./ogp.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="麻雀YouTubeチャンネルDB">
+  <meta name="twitter:description" content="更新頻度の高い麻雀YouTubeチャンネルを検索・比較できるデータベース。">
+  <meta name="twitter:image" content="./ogp.png">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebSite","name":"麻雀YouTubeチャンネルDB","url":"https://mahjongdb.adult-bank.jp/","description":"更新頻度の高い麻雀YouTubeチャンネル300件を検索・比較できるデータベース。","potentialAction":{"@type":"SearchAction","target":"https://mahjongdb.adult-bank.jp/?q={search_term_string}","query-input":"required name=search_term_string"}}
+  </script>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Dataset","name":"麻雀YouTubeチャンネルDB","description":"YouTube検索結果とYouTube公式RSSから作成した麻雀YouTubeチャンネルの分類・更新頻度データセット。","keywords":["麻雀YouTube","麻雀チャンネル","雀魂","Mリーグ","麻雀講座","VTuber麻雀"],"inLanguage":"ja","license":"https://www.youtube.com/t/terms"}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GJSHB09934"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-GJSHB09934');
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <p class="kicker">Mahjong YouTube Channel Database</p>
+        <h1>麻雀YouTubeチャンネルDB</h1>
+      </div>
+      <div class="stat-strip" aria-label="DB統計">
+        <div><strong id="statChannels">300</strong><span>チャンネル</span></div>
+        <div><strong id="statWeekly">243</strong><span>週1回以上</span></div>
+        <div><strong id="statHigh">91</strong><span>週3回以上</span></div>
+        <div><strong id="statVideos">1500</strong><span>直近動画</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="controls" aria-label="検索条件">
+      <div class="search-row">
+        <label class="search-box">
+          <span class="icon" aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" autocomplete="off" placeholder="チャンネル名、タグ、ジャンル">
+        </label>
+        <div class="view-toggle" role="group" aria-label="表示形式">
+          <button class="toggle active" id="cardViewButton" type="button" data-view="cards">カード</button>
+          <button class="toggle" id="tableViewButton" type="button" data-view="table">表</button>
+        </div>
+      </div>
+      <div class="filter-row">
+        <label>
+          <span>分類</span>
+          <select id="categorySelect"></select>
+        </label>
+        <label>
+          <span>更新頻度</span>
+          <select id="frequencySelect"></select>
+        </label>
+        <label>
+          <span>対象</span>
+          <select id="levelSelect">
+            <option value="">すべて</option>
+            <option value="beginner">初心者向け</option>
+            <option value="viewer">観戦者向け</option>
+            <option value="advanced">中級者・上級者</option>
+          </select>
+        </label>
+        <label>
+          <span>並び替え</span>
+          <select id="sortSelect">
+            <option value="recent30">直近30日投稿</option>
+            <option value="latest">最新投稿日</option>
+            <option value="views">平均再生数</option>
+            <option value="name">チャンネル名</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <aside class="side-panel" aria-label="分類サマリー">
+        <div class="panel-section">
+          <h2>分類</h2>
+          <div id="categoryBreakdown" class="breakdown"></div>
+        </div>
+        <div class="panel-section">
+          <h2>更新頻度</h2>
+          <div id="frequencyBreakdown" class="breakdown"></div>
+        </div>
+      </aside>
+
+      <section class="results-area" aria-live="polite">
+        <div class="results-head">
+          <p><strong id="resultCount">300</strong>件</p>
+          <button id="resetButton" type="button">リセット</button>
+        </div>
+        <div id="cardsView" class="cards-view"></div>
+        <div id="tableView" class="table-view hidden"></div>
+      </section>
+    </section>
+
+<section class="seo-static-results" aria-label="掲載チャンネル一覧">
+      <h2>掲載チャンネルから探す</h2>
+      <p>直近90日以内に麻雀関連動画が確認できたチャンネルを、更新頻度と投稿実績の新しい順に掲載しています。</p>
+      <div class="seo-list"><article class="seo-list-card">
+      <h3><a href="channel/nagoyasanma-ec2zj3pa/">3人麻雀上手くなりたいチャンネル</a></h3>
+      <p>3人麻雀上手くなりたいチャンネルは、エンタメ系の麻雀YouTubeチャンネルです。直近30日麻雀関連投稿本数: 15本。</p>
+      <dl>
+        <div><dt>更新頻度</dt><dd>週3回以上</dd></div>
+        <div><dt>30日投稿</dt><dd>15本</dd></div>
+        <div><dt>分類</dt><dd>エンタメ</dd></div>
+      </dl>
+      <div class="tag-row"><span class="tag">麻雀YouTube</span><span class="tag">エンタメ</span><span class="tag">麻雀動画</span></div>
+    </article>
+<article class="seo-list-card">
+      <h3><a href="channel/ahxiangmahjong-lhzwdnsg/">Ah Xiang Mahjong</a></h3>
+      <p>Ah Xiang Mahjongは、エンタメ系の麻雀YouTubeチャンネルです。直近30日麻雀関連投稿本数: 15本。</p>
+      <dl>
+        <div><dt>更新頻度</dt><dd>週3回以上</dd></div>
+        <div><dt>30日投稿</dt><dd>15本</dd></div>
+        <div><dt>分類</dt><dd>エンタメ</dd></div>
+      </dl>
+      <div class="tag-row"><span class="tag">麻雀YouTube</span><span class="tag">エンタメ</span><span class="tag">麻雀動画</span></div>
+    </article>
+<article class="seo-list-card">
+      <h3><a href="channel/ahxiangmahjonghighlights-mhujotwa/">Ah Xiang Mahjong Highlights 麻将</a></h3>
+      <p>Ah Xiang Mahjong Highlights 麻将は、エンタメ系の麻雀YouTubeチャンネルです。直近30日麻雀関連投稿本数: 15本。</p>
+      <dl>
+        <div><dt>更新頻度</dt><dd>週3回以上</dd></div>
+        <div><dt>30日投稿</dt><dd>15本</dd></div>
+        <div><dt>分類</dt><dd>エンタメ</dd></div>
+      </dl>
+      <div class="tag-row"><span class="tag">麻雀YouTube</span><span class="tag">エンタメ</span><span class="tag">麻雀動画</span></div>
+    </article>
+<article class="seo-list-card">
+      <h3><a href="channel/gench6813-fa0wzlqg/">Genta</a></h3>
+      <p>Gentaは、大会・公式配信系の麻雀YouTubeチャンネルです。直近30日麻雀関連投稿本数: 15本。</p>
+      <dl>
+        <div><dt>更新頻度</dt><dd>週3回以上</dd></div>
+        <div><dt>30日投稿</dt><dd>15本</dd></div>
+        <div><dt>分類</dt><dd>大会・公式配信</dd></div>
+      </dl>
+      <div class="tag-row"><span class="tag">麻雀YouTube</span><span class="tag">大会・公式配信</span><span class="tag">Mリーグ</span></div>
+    </article>
+<article class="seo-list-card">
+      <h3><a href="channel/lucy_7_lucy-fxmrcmea/">LUC-Y</a></h3>
+      <p>LUC-Yは、ゲーム実況系の麻雀YouTubeチャンネルです。直近30日麻雀関連投稿本数: 15本。</p>
+      <dl>
+        <div><dt>更新頻度</dt><dd>週3回以上</dd></div>
+        <div><dt>30日投稿</dt><dd>15本</dd></div>
+        <div><dt>分類</dt><dd>ゲーム実況</dd></div>
+      </dl>
+      <div class="tag-row"><span class="tag">麻雀YouTube</span><span class="tag">ゲーム実況</span><span class="tag">オンライン麻雀</span><span class="tag">雀魂</span></div>
+    </article>
+<article class="seo-list-card">
+      <h3><a href="channel/worldofchinesefood-r1s-or-m5bea/">Lucky Tiles Master</a></h3>
+      <p>Lucky Tiles Masterは、エンタメ系の麻雀YouTubeチャンネルです。直近30日麻雀関連投稿本数: 15本。</p>
+      <dl>
+        <div><dt>更新頻度</dt><dd>週3回以上</dd></div>
+        <div><dt>30日投稿</dt><dd>15本</dd></div>
+        <div><dt>分類</dt><dd>エンタメ</dd></div>
+      </dl>
+      <div class="tag-row"><span class="tag">麻雀YouTube</span><span class="tag">エンタメ</span><span class="tag">麻雀動画</span></div>
+    </article>
+<article class="seo-list-card">
+      <h3><a href="channel/m-league-_gw6ueia/">M.LEAGUE [プロ麻雀リーグ]</a></h3>
+      <p>M.LEAGUE [プロ麻雀リーグ]は、切り抜き系の麻雀YouTubeチャンネルです。直近30日麻雀関連投稿本数: 15本。</p>
+      <dl>
+        <div><dt>更新頻度</dt><dd>週3回以上</dd></div>
+        <div><dt>30日投稿</dt><dd>15本</dd></div>
+        <div><dt>分類</dt><dd>切り抜き</dd></div>
+      </dl>
+      <div class="tag-row"><span class="tag">麻雀YouTube</span><span class="tag">切り抜き</span><span class="tag">麻雀切り抜き</span><span class="tag">雀魂</span></div>
+    </article>
+<article class="seo-list-card">
+      <h3><a href="channel/moralesmahjong-7090-i1noowag/">Morales Mahjong </a></h3>
+      <p>Morales Mahjong は、エンタメ系の麻雀YouTubeチャンネルです。直近30日麻雀関連投稿本数: 15本。</p>
+      <dl>
+        <div><dt>更新頻度</dt><dd>週3回以上</dd></div>
+        <div><dt>30日投稿</dt><dd>15本</dd></div>
+        <div><dt>分類</dt><dd>エンタメ</dd></div>
+      </dl>
+      <div class="tag-row"><span class="tag">麻雀YouTube</span><span class="tag">エンタメ</span><span class="tag">麻雀動画</span></div>
+    </article>
+<article class="seo-list-card">
+      <h3><a href="channel/shougeki123-cree3rrw/">Mリーグ 美男美女の衝撃対局</a></h3>
+      <p>Mリーグ 美男美女の衝撃対局は、大会・公式配信系の麻雀YouTubeチャンネルです。直近30日麻雀関連投稿本数: 15本。</p>
+      <dl>
+        <div><dt>更新頻度</dt><dd>週3回以上</dd></div>
+        <div><dt>30日投稿</dt><dd>15本</dd></div>
+        <div><dt>分類</dt><dd>大会・公式配信</dd></div>
+      </dl>
+      <div class="tag-row"><span class="tag">麻雀YouTube</span><span class="tag">大会・公式配信</span><span class="tag">Mリーグ</span></div>
+    </article>
+<article class="seo-list-card">
+      <h3><a href="channel/m-league_sigoku_1k-swt_uoow/">Mリーグ 至極の一局 【名場面切り抜き】</a></h3>
+      <p>Mリーグ 至極の一局 【名場面切り抜き】は、切り抜き系の麻雀YouTubeチャンネルです。直近30日麻雀関連投稿本数: 15本。</p>
+      <dl>
+        <div><dt>更新頻度</dt><dd>週3回以上</dd></div>
+        <div><dt>30日投稿</dt><dd>15本</dd></div>
+        <div><dt>分類</dt><dd>切り抜き</dd></div>
+      </dl>
+      <div class="tag-row"><span class="tag">麻雀YouTube</span><span class="tag">切り抜き</span><span class="tag">麻雀切り抜き</span><span class="tag">雀魂</span></div>
+    </article>
+<article class="seo-list-card">
+      <h3><a href="channel/nynlmj-3mnoteaw/">NYNL Mahjong</a></h3>
+      <p>NYNL Mahjongは、エンタメ系の麻雀YouTubeチャンネルです。直近30日麻雀関連投稿本数: 15本。</p>
+      <dl>
+        <div><dt>更新頻度</dt><dd>週3回以上</dd></div>
+        <div><dt>30日投稿</dt><dd>15本</dd></div>
+        <div><dt>分類</dt><dd>エンタメ</dd></div>
+      </dl>
+      <div class="tag-row"><span class="tag">麻雀YouTube</span><span class="tag">エンタメ</span><span class="tag">麻雀動画</span></div>
+    </article>
+<article class="seo-list-card">
+      <h3><a href="channel/nasunogalechvtuber-4nxvc_vq/">Nasuno gale ch(那須野ゲイルvtuber)</a></h3>
+      <p>Nasuno gale ch(那須野ゲイルvtuber)は、切り抜き系の麻雀YouTubeチャンネルです。直近30日麻雀関連投稿本数: 15本。</p>
+      <dl>
+        <div><dt>更新頻度</dt><dd>週3回以上</dd></div>
+        <div><dt>30日投稿</dt><dd>15本</dd></div>
+        <div><dt>分類</dt><dd>切り抜き</dd></div>
+      </dl>
+      <div class="tag-row"><span class="tag">麻雀YouTube</span><span class="tag">切り抜き</span><span class="tag">麻雀切り抜き</span><span class="tag">雀魂</span></div>
+    </article>
+<article class="seo-list-card">
+      <h3><a href="channel/sakuyachannel2023-gsrvaamg/">Sakuya channel</a></h3>
+      <p>Sakuya channelは、ゲーム実況系の麻雀YouTubeチャンネルです。直近30日麻雀関連投稿本数: 15本。</p>
+      <dl>
+        <div><dt>更新頻度</dt><dd>週3回以上</dd></div>
+        <div><dt>30日投稿</dt><dd>15本</dd></div>
+        <div><dt>分類</dt><dd>ゲーム実況</dd></div>
+      </dl>
+      <div class="tag-row"><span class="tag">麻雀YouTube</span><span class="tag">ゲーム実況</span><span class="tag">オンライン麻雀</span><span class="tag">雀魂</span></div>
+    </article>
+<article class="seo-list-card">
+      <h3><a href="channel/boborinu-3is-zklw/">健康麻雀メンタンピン　</a></h3>
+      <p>健康麻雀メンタンピン　は、切り抜き系の麻雀YouTubeチャンネルです。直近30日麻雀関連投稿本数: 15本。</p>
+      <dl>
+        <div><dt>更新頻度</dt><dd>週3回以上</dd></div>
+        <div><dt>30日投稿</dt><dd>15本</dd></div>
+        <div><dt>分類</dt><dd>切り抜き</dd></div>
+      </dl>
+      <div class="tag-row"><span class="tag">麻雀YouTube</span><span class="tag">切り抜き</span><span class="tag">麻雀切り抜き</span><span class="tag">雀魂</span></div>
+    </article>
+<article class="seo-list-card">
+      <h3><a href="channel/katsuritsuka-repalknq/">勝立香 KATSU RiTSUKA</a></h3>
+      <p>勝立香 KATSU RiTSUKAは、VTuber麻雀系の麻雀YouTubeチャンネルです。直近30日麻雀関連投稿本数: 15本。</p>
+      <dl>
+        <div><dt>更新頻度</dt><dd>週3回以上</dd></div>
+        <div><dt>30日投稿</dt><dd>15本</dd></div>
+        <div><dt>分類</dt><dd>VTuber麻雀</dd></div>
+      </dl>
+      <div class="tag-row"><span class="tag">麻雀YouTube</span><span class="tag">VTuber麻雀</span><span class="tag">雀魂配信</span><span class="tag">雀魂</span></div>
+    </article>
+<article class="seo-list-card">
+      <h3><a href="channel/vtakihirach-f7myphca/">昭平和成 / VTakihiraCH</a></h3>
+      <p>昭平和成 / VTakihiraCHは、VTuber麻雀系の麻雀YouTubeチャンネルです。直近30日麻雀関連投稿本数: 15本。</p>
+      <dl>
+        <div><dt>更新頻度</dt><dd>週3回以上</dd></div>
+        <div><dt>30日投稿</dt><dd>15本</dd></div>
+        <div><dt>分類</dt><dd>VTuber麻雀</dd></div>
+      </dl>
+      <div class="tag-row"><span class="tag">麻雀YouTube</span><span class="tag">VTuber麻雀</span><span class="tag">雀魂配信</span><span class="tag">雀魂</span></div>
+    </article>
+<article class="seo-list-card">
+      <h3><a href="channel/wobkjrsq/">猫神しずく</a></h3>
+      <p>猫神しずくは、ゲーム実況系の麻雀YouTubeチャンネルです。直近30日麻雀関連投稿本数: 15本。</p>
+      <dl>
+        <div><dt>更新頻度</dt><dd>週3回以上</dd></div>
+        <div><dt>30日投稿</dt><dd>15本</dd></div>
+        <div><dt>分類</dt><dd>ゲーム実況</dd></div>
+      </dl>
+      <div class="tag-row"><span class="tag">麻雀YouTube</span><span class="tag">ゲーム実況</span><span class="tag">オンライン麻雀</span><span class="tag">雀魂</span></div>
+    </article>
+<article class="seo-list-card">
+      <h3><a href="channel/naritamaya-lg4timyg/">麻雀なりたま屋【元公務員の麻雀プロ】</a></h3>
+      <p>麻雀なりたま屋【元公務員の麻雀プロ】は、プロ雀士系の麻雀YouTubeチャンネルです。直近30日麻雀関連投稿本数: 15本。</p>
+      <dl>
+        <div><dt>更新頻度</dt><dd>週3回以上</dd></div>
+        <div><dt>30日投稿</dt><dd>15本</dd></div>
+        <div><dt>分類</dt><dd>プロ雀士</dd></div>
+      </dl>
+      <div class="tag-row"><span class="tag">麻雀YouTube</span><span class="tag">プロ雀士</span><span class="tag">団体所属・タイトル戦</span><span class="tag">雀魂</span></div>
+    </article>
+<article class="seo-list-card">
+      <h3><a href="channel/a1mcl5ww/">麻雀の虎チャンネル</a></h3>
+      <p>麻雀の虎チャンネルは、大会・公式配信系の麻雀YouTubeチャンネルです。直近30日麻雀関連投稿本数: 15本。</p>
+      <dl>
+        <div><dt>更新頻度</dt><dd>週3回以上</dd></div>
+        <div><dt>30日投稿</dt><dd>15本</dd></div>
+        <div><dt>分類</dt><dd>大会・公式配信</dd></div>
+      </dl>
+      <div class="tag-row"><span class="tag">麻雀YouTube</span><span class="tag">大会・公式配信</span><span class="tag">Mリーグ</span></div>
+    </article>
+<article class="seo-list-card">
+      <h3><a href="channel/1ton_raoyue-fmlpmm6w/">麻雀ゆえちゃんねる</a></h3>
+      <p>麻雀ゆえちゃんねるは、ゲーム実況系の麻雀YouTubeチャンネルです。直近30日麻雀関連投稿本数: 15本。</p>
+      <dl>
+        <div><dt>更新頻度</dt><dd>週3回以上</dd></div>
+        <div><dt>30日投稿</dt><dd>15本</dd></div>
+        <div><dt>分類</dt><dd>ゲーム実況</dd></div>
+      </dl>
+      <div class="tag-row"><span class="tag">麻雀YouTube</span><span class="tag">ゲーム実況</span><span class="tag">オンライン麻雀</span><span class="tag">雀魂</span></div>
+    </article>
+<article class="seo-list-card">
+      <h3><a href="channel/3-zoocknmg/">3人麻雀全ツッパチャンネル</a></h3>
+      <p>3人麻雀全ツッパチャンネルは、エンタメ系の麻雀YouTubeチャンネルです。直近30日麻雀関連投稿本数: 15本。</p>
+      <dl>
+        <div><dt>更新頻度</dt><dd>週3回以上</dd></div>
+        <div><dt>30日投稿</dt><dd>15本</dd></div>
+        <div><dt>分類</dt><dd>エンタメ</dd></div>
+      </dl>
+      <div class="tag-row"><span class="tag">麻雀YouTube</span><span class="tag">エンタメ</span><span class="tag">麻雀動画</span></div>
+    </article>
+<article class="seo-list-card">
+      <h3><a href="channel/bossnidonya-avdskd2w/">Boss ni Donya Mahjong</a></h3>
+      <p>Boss ni Donya Mahjongは、エンタメ系の麻雀YouTubeチャンネルです。直近30日麻雀関連投稿本数: 15本。</p>
+      <dl>
+        <div><dt>更新頻度</dt><dd>週3回以上</dd></div>
+        <div><dt>30日投稿</dt><dd>15本</dd></div>
+        <div><dt>分類</dt><dd>エンタメ</dd></div>
+      </dl>
+      <div class="tag-row"><span class="tag">麻雀YouTube</span><span class="tag">エンタメ</span><span class="tag">麻雀動画</span></div>
+    </article>
+<article class="seo-list-card">
+      <h3><a href="channel/fentonriichi-kcgoqe-a/">Fenton Riichi</a></h3>
+      <p>Fenton Riichiは、ゲーム実況系の麻雀YouTubeチャンネルです。直近30日麻雀関連投稿本数: 15本。</p>
+      <dl>
+        <div><dt>更新頻度</dt><dd>週3回以上</dd></div>
+        <div><dt>30日投稿</dt><dd>15本</dd></div>
+        <div><dt>分類</dt><dd>ゲーム実況</dd></div>
+      </dl>
+      <div class="tag-row"><span class="tag">麻雀YouTube</span><span class="tag">ゲーム実況</span><span class="tag">オンライン麻雀</span><span class="tag">雀魂</span></div>
+    </article>
+<article class="seo-list-card">
+      <h3><a href="channel/gymreysol-ueayss7q/">GYM【麻雀VTuber】</a></h3>
+      <p>GYM【麻雀VTuber】は、VTuber麻雀系の麻雀YouTubeチャンネルです。直近30日麻雀関連投稿本数: 15本。</p>
+      <dl>
+        <div><dt>更新頻度</dt><dd>週3回以上</dd></div>
+        <div><dt>30日投稿</dt><dd>15本</dd></div>
+        <div><dt>分類</dt><dd>VTuber麻雀</dd></div>
+      </dl>
+      <div class="tag-row"><span class="tag">麻雀YouTube</span><span class="tag">VTuber麻雀</span><span class="tag">雀魂配信</span><span class="tag">雀魂</span></div>
+    </article></div>
+    </section>
+    <section class="seo-index-content" aria-label="麻雀YouTubeチャンネル分類">
+      <h2>麻雀YouTubeチャンネルを目的別に探す</h2>
+      <p>麻雀YouTubeチャンネルDBでは、直近90日に麻雀関連動画が確認できるチャンネルを中心に、更新頻度、ジャンル、対象レベル、直近動画を整理しています。</p>
+      <nav class="seo-link-grid" aria-label="カテゴリ別一覧">
+        <a href="./category/%E5%A4%A7%E4%BC%9A%E3%83%BB%E5%85%AC%E5%BC%8F%E9%85%8D%E4%BF%A1/">大会・公式配信</a>
+        <a href="./category/%E9%BA%BB%E9%9B%80%E8%AC%9B%E5%BA%A7/">麻雀講座</a>
+        <a href="./category/%E3%82%B2%E3%83%BC%E3%83%A0%E5%AE%9F%E6%B3%81/">ゲーム実況</a>
+        <a href="./category/vtuber/">VTuber麻雀</a>
+        <a href="./category/%E5%88%87%E3%82%8A%E6%8A%9C%E3%81%8D/">切り抜き</a>
+        <a href="./category/%E3%83%97%E3%83%AD%E9%9B%80%E5%A3%AB/">プロ雀士</a>
+        <a href="./category/%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%A1/">エンタメ</a>
+      </nav>
+    </section>
+  </main>
+
+  <noscript>
+    <section class="seo-page">
+      <h2>主要カテゴリ</h2>
+      <ul>
+        <li><a href="./category/%E9%BA%BB%E9%9B%80%E8%AC%9B%E5%BA%A7/">麻雀講座のYouTubeチャンネル一覧</a></li>
+        <li><a href="./category/%E3%82%B2%E3%83%BC%E3%83%A0%E5%AE%9F%E6%B3%81/">ゲーム実況の麻雀YouTubeチャンネル一覧</a></li>
+        <li><a href="./category/vtuber/">VTuber麻雀チャンネル一覧</a></li>
+      </ul>
+    </section>
+  </noscript>
+
+  <div id="detailOverlay" class="detail-overlay hidden" aria-hidden="true"></div>
+  <aside id="detailPanel" class="detail-panel hidden" aria-label="チャンネル詳細">
+    <button id="closeDetailButton" class="close-button" type="button" aria-label="閉じる">×</button>
+    <div id="detailContent"></div>
+  </aside>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
