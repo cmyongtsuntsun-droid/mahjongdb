@@ -55,7 +55,7 @@ if errorlevel 1 goto :error_stage
 
 git -C "%ROOT_DIR%" diff --cached --quiet
 if errorlevel 1 (
-  git -C "%ROOT_DIR%" diff --cached --stat
+  git -C "%ROOT_DIR%" --no-pager diff --cached --stat
   echo.
   set /p "CONFIRM=Commit and deploy these changes? [y/N]: "
   if /i not "!CONFIRM!"=="y" goto :cancelled
